@@ -1,7 +1,8 @@
 <?php
 
-use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\PostController;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Route;
 
 $posts = [
     ['id'=>1,'title' => 'My First Post', 'author' => 'James', 'content' => 'Learning Laravel is fun!'],
@@ -13,77 +14,39 @@ Route::get('/', function () {
     return view('welcome');
 });
 
-Route::get('/posts', function () use ($posts) {
-    if (!session()->has('posts')) {
-        session(['posts' => $posts]);
-    }
-    $myPosts = session('posts');
-    return view('posts.index', ['posts' => $myPosts]);
+Route::controller(PostController::class)->group(function () {
+    Route::get('/posts', 'index');
 });
 
-
-Route::get('/posts/create', function () {
-    return view('posts.create'); 
+Route::controller(PostController::class)->group(function () {
+    Route::get('/posts/create', 'create');
 });
 
-
-Route::post('/posts', function (Request $request) {
-    $allPosts = session('posts', []);
-    
-    $newPost = [
-        'id' => count($allPosts) + 1, 
-        'title' => $request->input('title'),
-        'author' => $request->input('author'),
-        'content' => $request->input('content'),
-    ];
-
-    $allPosts[] = $newPost;
-    session(['posts' => $allPosts]);
-    
-    return redirect('/posts');
+Route::controller(PostController::class)->group(function () {
+    Route::post('/posts', 'store');
 });
 
-Route::get('/posts/update/{id}', function ($id) {
-    $allPosts = session('posts', []);
-    $data = collect($allPosts)->firstWhere('id', (int) $id);
-    return view('posts.update', ['data' => $data, 'id' => $id]);
+Route::controller(PostController::class)->group(function () {
+    Route::get('/posts/{id}', 'show');
 });
 
-Route::put('/posts/{id}', function (Request $request, $id) {
-   $allPosts = session('posts', []);
-
-   foreach ($allPosts as &$post) { 
-        if ($post['id'] == (int) $id) {
-            $post['title'] = $request->input('title');
-            $post['author'] = $request->input('author');
-            $post['content'] = $request->input('content');
-        }
-    }
-    
-    session(['posts' => $allPosts]);
-    return redirect('/posts');
+Route::controller(PostController::class)->group(function () {
+    Route::get('/posts/{id}/edit', 'edit');
 });
 
-
-Route::get('/posts/{id}', function ($id) {
-    $allPosts = session('posts', []);
-    $data = collect($allPosts)->firstWhere('id', (int) $id);
-
-    return view('posts.show', ['data' => $data]);
+Route::controller(PostController::class)->group(function () {
+    Route::put('/posts/{id}', 'update');
 });
+
+Route::controller(PostController::class)->group(function () {
+    Route::delete('/posts/{id}', 'destroy');
+});
+
 Route::get('/posts/delete/{id}', function ($id) {
     $allPosts = session('posts', []);
     $data = collect($allPosts)->firstWhere('id', (int) $id);
     return view('posts.destroy', [
-        'data' => $data, 
-        'id' => $id 
+        'data' => $data,
+        'id' => $id
     ]);
-});
-Route::delete('/posts/{id}', function ($id) {
-   $allPosts = session('posts', []);
-    $filteredPosts = array_filter($allPosts, function ($post) use ($id) {
-        return $post['id'] != (int) $id;
-    });
-session(['posts' => $filteredPosts]);
-    return redirect('/posts');
 });

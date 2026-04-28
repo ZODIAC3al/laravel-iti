@@ -12,16 +12,16 @@
         <div class="w-full max-w-5xl min-h-[60vh] flex flex-col justify-between rounded-lg bg-white p-8 md:p-12 shadow-lg overflow-y-auto">
 
             <div>
-                <h2 id="modalTitle" class="text-3xl font-bold text-gray-900 sm:text-4xl">{{$data['title'] ?? ''}}</h2>
+                <h2 id="modalTitle" class="text-3xl font-bold text-gray-900 sm:text-4xl">{{$data->title ?? ''}}</h2>
 
                 <div class="mt-8">
                   <h3 class="text-xl font-medium text-gray-700 italic">
-    {{ $data['author'] ?? 'Anonymous' }}
+ {{ $data->author ?? 'Anonymous' }}
 </h3>
 
-<div class="mt-4 text-lg leading-relaxed text-gray-700">
-    {{ $data['content'] ?? 'No content available.' }}
-</div>
+ <div class="mt-4 text-lg leading-relaxed text-gray-700">
+     {{ $data['body'] ?? 'No body available.' }}
+ </div>
                 </div>
             </div>
 
@@ -34,13 +34,13 @@
                 </div>
                 <div class="group relative inline-block">
                     <span class="absolute inset-0 translate-x-1.5 translate-y-1.5 bg-blue-300 transition-transform group-hover:translate-x-0 group-hover:translate-y-0"></span>
-                    <a href="/posts/{{ $data['id'] }}/edit" class="relative inline-block border-2 border-current px-8 py-3 text-sm font-bold tracking-widest text-black uppercase">
+                    <a  href="/posts/{{ $data->id }}/edit" class="relative inline-block border-2 border-current px-8 py-3 text-sm font-bold tracking-widest text-black uppercase">
                         Edit
                     </a>
                 </div>
                 <div class="group relative inline-block">
                     <span class="absolute inset-0 translate-x-1.5 translate-y-1.5 bg-red-300 transition-transform group-hover:translate-x-0 group-hover:translate-y-0"></span>
-                    <a href="/posts/delete/{{ $data['id'] }}" class="relative inline-block border-2 border-current px-8 py-3 text-sm font-bold tracking-widest text-black uppercase">
+                    <a href="/posts/delete/{{ $data->id }}" class="relative inline-block border-2 border-current px-8 py-3 text-sm font-bold tracking-widest text-black uppercase">
                         Delete
                     </a>
                 </div>

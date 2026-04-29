@@ -24,7 +24,7 @@
                 </div>
             @endif
 
-            <form action="/posts" method="POST" class="space-y-6">
+            <form action="/posts" method="POST"  enctype="multipart/form-data" class="space-y-6">
                 @csrf
 
                 <label for="title" class="relative block">
@@ -37,7 +37,7 @@
                <label for="author" class="relative block">
     <select id="author" name="author" class="peer w-full appearance-none rounded-md border-2 border-gray-200 bg-white px-4 py-3 shadow-sm focus:border-blue-600 focus:outline-none focus:ring-0 sm:text-sm">
         <option value="" disabled {{ old('author') ? '' : 'selected' }}>Select an Author</option>
-        
+
         @foreach($users as $user)
             <option value="{{ $user->name }}" {{ old('author') == $user->name ? 'selected' : '' }}>
                 {{ $user->name }}
@@ -62,6 +62,46 @@
                     </span>
                 </label>
 
+                <label for="image" class="block">
+    <span class="block text-sm font-bold text-blue-600 mb-2">
+        Post Image
+    </span>
+
+    <div class="relative flex items-center justify-center w-full">
+
+        <!-- Hidden file input -->
+        <input
+            type="file"
+            id="image"
+            name="image"
+            accept="image/*"
+            class="hidden peer"
+        >
+
+        <!-- Upload box -->
+        <label for="image"
+            class="flex flex-col items-center justify-center w-full h-40 border-2 border-dashed border-gray-300 rounded-xl cursor-pointer bg-gray-50 hover:bg-gray-100 transition group"
+        >
+
+            <!-- Icon -->
+            <svg class="w-10 h-10 text-gray-400 group-hover:text-blue-600 transition" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M7 16V12m0 0V8m0 4h10m4 0a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+
+            <p class="mt-2 text-sm text-gray-500">
+                Click to upload an image
+            </p>
+
+            <p class="text-xs text-gray-400">
+                PNG, JPG, WEBP (max 2MB)
+            </p>
+        </label>
+    </div>
+</label>
+
+<img id="preview" class="hidden mt-4 rounded-lg shadow-md w-full max-h-60 object-cover">
+
                 <div class="group relative inline-block">
                     <span class="absolute inset-0 translate-x-1.5 translate-y-1.5 bg-yellow-300 transition-transform group-hover:translate-x-0 group-hover:translate-y-0"></span>
                     <button type="submit" class="relative inline-block border-2 border-current px-8 py-3 text-sm font-bold tracking-widest text-black uppercase">
@@ -72,6 +112,16 @@
             </form>
         </div>
     </div>
+<script>
+document.getElementById('image').addEventListener('change', function(event) {
+    const file = event.target.files[0];
+    const preview = document.getElementById('preview');
 
+    if (file) {
+        preview.src = URL.createObjectURL(file);
+        preview.classList.remove('hidden');
+    }
+});
+</script>
 </body>
 </html>

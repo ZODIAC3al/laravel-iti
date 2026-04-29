@@ -10,7 +10,7 @@
 
     <div class="max-w-2xl mx-auto px-4 py-16">
         <div class="bg-white rounded-xl shadow-lg border-2 border-black p-8 sm:p-10">
-            
+
             <h1 class="text-3xl font-extrabold text-gray-900 mb-8">Update Post {{ $id }}</h1>
 
             <form action="/posts/{{ $id }}" method="POST" class="space-y-6">
@@ -18,9 +18,9 @@
                 @method('PUT')
 
                 <label for="title" class="relative block">
-                    <input type="text" id="title" name="title" 
-                           value="{{ $data['title'] }}" 
-                           placeholder="Title" 
+                    <input type="text" id="title" name="title"
+                           value="{{ $data['title'] }}"
+                           placeholder="Title"
                            class="peer w-full rounded-md border-2 border-gray-200 px-4 py-3 placeholder-transparent shadow-sm focus:border-blue-600 focus:outline-none focus:ring-0 sm:text-sm">
                     <span class="pointer-events-none absolute start-2.5 top-0 -translate-y-1/2 bg-white px-1.5 text-sm text-gray-500 transition-all peer-placeholder-shown:top-1/2 peer-placeholder-shown:text-base peer-focus:top-0 peer-focus:text-sm peer-focus:text-blue-600 peer-focus:font-bold">
                         Title
@@ -28,9 +28,9 @@
                 </label>
 
                 <label for="author" class="relative block">
-                    <input type="text" id="author" name="author" 
-                           value="{{ $data['author'] }}" 
-                           placeholder="Author" 
+                    <input type="text" id="author" name="author"
+                           value="{{ $data['author'] }}"
+                           placeholder="Author"
                            class="peer w-full rounded-md border-2 border-gray-200 px-4 py-3 placeholder-transparent shadow-sm focus:border-blue-600 focus:outline-none focus:ring-0 sm:text-sm">
                     <span class="pointer-events-none absolute start-2.5 top-0 -translate-y-1/2 bg-white px-1.5 text-sm text-gray-500 transition-all peer-placeholder-shown:top-1/2 peer-placeholder-shown:text-base peer-focus:top-0 peer-focus:text-sm peer-focus:text-blue-600 peer-focus:font-bold">
                         Author
@@ -38,7 +38,7 @@
                 </label>
 
                 <label for="content" class="relative block">
-                    <textarea id="content" name="content" rows="6" placeholder="Content" 
+                    <textarea id="content" name="content" rows="6" placeholder="Content"
                               class="peer w-full rounded-md border-2 border-gray-200 px-4 py-3 placeholder-transparent shadow-sm focus:border-blue-600 focus:outline-none focus:ring-0 sm:text-sm">{{ $data['content'] }}</textarea>
                     <span class="pointer-events-none absolute start-2.5 top-0 -translate-y-1/2 bg-white px-1.5 text-sm text-gray-500 transition-all peer-placeholder-shown:top-6 peer-placeholder-shown:text-base peer-focus:top-0 peer-focus:text-sm peer-focus:text-blue-600 peer-focus:font-bold">
                         Content

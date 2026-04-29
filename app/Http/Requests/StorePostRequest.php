@@ -26,6 +26,7 @@ class StorePostRequest extends FormRequest
             'title' => ['required', 'min:3', 'unique:posts'],
             'body'  => ['required','min:10'],
             'author'=> ['required', 'string', 'max:255'],
+            'image' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
         ];
     }
 

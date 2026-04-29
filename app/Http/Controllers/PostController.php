@@ -6,7 +6,8 @@ use Illuminate\Http\Request;
 use App\Http\Requests\StorePostRequest;
 use App\Models\Post;
 use App\Models\User;
-
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Storage;
 class PostController extends Controller
 {
     // --- OLD SESSION DATA (Commented Out) ---
@@ -31,7 +32,6 @@ class PostController extends Controller
     $posts = Post::paginate(6);
     $pageTitle = "All Articles"; // Extra data
 
-    // Pass as many arguments as you need inside the array
     return view('posts.index', [
         'posts' => $posts,
         'title' => $pageTitle
@@ -52,12 +52,16 @@ class PostController extends Controller
             ['name' => $authorName],
             ['email' => strtolower(str_replace(' ', '.', $authorName)) . '@example.com', 'password' => bcrypt('secret')]
         );
-
+  $imagePath = null;
+   if ($request->hasFile('image')) {
+        $imagePath = $request->file('image')->store('posts', 'public');
+    }
         Post::create([
             'title'   => $request->input('title'),
             'body'    => $request->input('body'),
             'author'  => $authorName,
-            'user_id' => $user->id,
+            'user_id' => Auth::id(),
+             'image'   => $imagePath,
         ]);
 
         return redirect('/posts');
@@ -83,10 +87,27 @@ class PostController extends Controller
     {
         $post = Post::findOrFail($id);
 
+        $authorName = $request->input('author');
+        $user = User::firstOrCreate(
+            ['name' => $authorName],
+            ['email' => strtolower(str_replace(' ', '.', $authorName)) . '@example.com', 'password' => bcrypt('secret')]
+        );
+         if ($request->hasFile('image')) {
+
+        // delete old image
+        if ($post->image) {
+            Storage::disk('public')->delete($post->image);
+        }
+
+        $post->image = $request->file('image')->store('posts', 'public');
+    }
+
         $post->update([
-            'title'  => $request->input('title'),
-            'body'   => $request->input('body'),
-            'author' => $request->input('author'),
+            'title'   => $request->input('title'),
+            'body'    => $request->input('content'),
+            'author'  => $authorName,
+            'user_id' => $user->id,
+            'image'  => $post->image,
         ]);
 
         return redirect('/posts');
@@ -117,6 +138,11 @@ public function trash()
 
         // NEW ORM CODE
         $post = Post::findOrFail($id);
+
+            if ($post->image) {
+        Storage::disk('public')->delete($post->image);
+    }
+
         $post->delete();
 
         return redirect('/posts');

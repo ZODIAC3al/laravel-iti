@@ -10,9 +10,15 @@ return Application::configure(basePath: dirname(__DIR__))
         commands: __DIR__.'/../routes/console.php',
         health: '/up',
     )
-    ->withMiddleware(function (Middleware $middleware): void {
-        //
-    })
+  ->withMiddleware(function (Middleware $middleware): void {
+    $middleware->alias([
+        'check.age' => \App\Http\Middleware\CheckAge::class,
+    ]);
+    $middleware->appendToGroup("TestGroup",[
+      \App\Http\Middleware\CheckAge::class,
+      \App\Http\Middleware\test::class,
+    ]);
+})
     ->withExceptions(function (Exceptions $exceptions): void {
         //
     })->create();

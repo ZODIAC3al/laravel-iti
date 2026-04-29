@@ -1,53 +1,31 @@
 <?php
 
+use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\PostController;
-use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
-use App\Models\Post;
-
-$posts = [
-    ['id'=>1,'title' => 'My First Post', 'author' => 'James', 'content' => 'Learning Laravel is fun!'],
-    ['id'=>2,'title' => 'PHP 8.5 Updates', 'author' => 'Sarah', 'content' => 'The new features are great.'],
-    ['id'=>3,'title' => 'Blade Templating', 'author' => 'James', 'content' => 'Loops make things easy.']
-];
 
 Route::get('/', function () {
     return view('welcome');
 });
 
-Route::controller(PostController::class)->group(function () {
-Route::get('/posts', [PostController::class, 'index']);
+Route::get('/dashboard', function () {
+    return view('dashboard');
+})->middleware(['auth', 'verified'])->name('dashboard');
+
+Route::middleware('auth')->group(function () {
+    Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
+    Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
+    Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 });
 
-Route::controller(PostController::class)->group(function () {
-    Route::get('/posts/create', 'create');
-});
-
-Route::controller(PostController::class)->group(function () {
-    Route::post('/posts', 'store');
-});
+require __DIR__.'/auth.php';
 
 
-Route::get('/posts/trash', [PostController::class, 'trash']);
-Route::get('/posts/delete/{id}', function ($id) {
-    $post = Post::findOrFail($id);
+Route::get('/posts/trash', [PostController::class, 'trash'])->middleware('auth')->name('posts.trash');
+Route::get('/posts/delete/{id}', [PostController::class, 'delete'])->middleware('auth')->name('posts.delete');
+Route::post('/posts/{id}/restore', [PostController::class, 'restore'])->middleware('auth')->name('posts.restore');
+Route::resource('/posts', PostController::class)->middleware('auth');
 
-    return view('posts.destroy', compact('post'));
-});
-Route::controller(PostController::class)->group(function () {
-    Route::get('/posts/{id}', 'show');
-});
-Route::controller(PostController::class)->group(function () {
-    Route::get('/posts/{id}/edit', 'edit');
-});
-
-Route::controller(PostController::class)->group(function () {
-    Route::put('/posts/{id}', 'update');
-});
-
-Route::controller(PostController::class)->group(function () {
-    Route::delete('/posts/{id}', 'destroy');
-    });
-
-Route::post('/posts/{id}/restore', [PostController::class, 'restore']);
-
+Route::get('/validateage/{age}' ,function (){
+    return "Age is valid";
+})->middleware("check.age");

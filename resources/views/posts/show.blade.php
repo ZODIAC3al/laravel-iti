@@ -14,6 +14,18 @@
             <div>
                 <h2 id="modalTitle" class="text-3xl font-bold text-gray-900 sm:text-4xl">{{$data->title ?? ''}}</h2>
 
+                @if($data->image)
+    <div class="mt-6">
+        <div class="overflow-hidden rounded-xl border-2 border-gray-200 shadow-md">
+            <img
+                src="{{ asset('storage/' . $data->image) }}"
+                alt="Post Image"
+                class="w-full max-h-[400px] object-cover hover:scale-105 transition duration-300"
+            >
+        </div>
+    </div>
+@endif
+
                 <div class="mt-8">
                   <h3 class="text-xl font-medium text-gray-700 italic">
  {{ $data->author ?? 'Anonymous' }}
